@@ -1,0 +1,21 @@
+<h2>Inscripciones</h2>
+<form [formGroup]="form" (ngSubmit)="addEnrollment()" class="p-fluid">
+  <div class="p-field">
+    <label for="studentId">ID Estudiante</label>
+    <input id="studentId" type="text" pInputText formControlName="studentId" />
+  </div>
+  <div class="p-field">
+    <label for="courseId">ID Curso</label>
+    <input id="courseId" type="text" pInputText formControlName="courseId" />
+  </div>
+  <button pButton type="submit" label="Inscribir" icon="pi pi-plus"></button>
+</form>
+
+<p-table [value]="enrollments" [paginator]="true" [rows]="5">
+  <ng-template pTemplate="header">
+    <tr><th>Estudiante</th><th>Curso</th></tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-e>
+    <tr><td>{{ e.studentName }}</td><td>{{ e.courseTitle }}</td></tr>
+  </ng-template>
+</p-table>

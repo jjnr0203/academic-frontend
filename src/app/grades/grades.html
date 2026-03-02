@@ -1,0 +1,34 @@
+<h2>Gestión de Notas</h2>
+
+<form [formGroup]="form" (ngSubmit)="addGrade()" class="p-fluid">
+  <div class="p-field">
+    <label for="studentId">ID Estudiante</label>
+    <input id="studentId" type="text" pInputText formControlName="studentId" />
+  </div>
+  <div class="p-field">
+    <label for="courseId">ID Curso</label>
+    <input id="courseId" type="text" pInputText formControlName="courseId" />
+  </div>
+  <div class="p-field">
+    <label for="grade">Nota</label>
+    <input id="grade" type="text" pInputText formControlName="grade" />
+  </div>
+  <button pButton type="submit" label="Asignar Nota" icon="pi pi-plus"></button>
+</form>
+
+<p-table [value]="grades" [paginator]="true" [rows]="5">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Estudiante</th>
+      <th>Curso</th>
+      <th>Nota</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-g>
+    <tr>
+      <td>{{ g.studentName }}</td>
+      <td>{{ g.courseTitle }}</td>
+      <td>{{ g.grade }}</td>
+    </tr>
+  </ng-template>
+</p-table>
